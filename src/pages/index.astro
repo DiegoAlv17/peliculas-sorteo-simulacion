@@ -1,0 +1,643 @@
+---
+const movies = [
+  {
+    id: 'interstellar',
+    title: 'Interestelar',
+    year: '2014',
+    genre: 'Ciencia ficción',
+    image: 'https://en.wikipedia.org/wiki/Special:FilePath/Interstellar_film_poster.jpg',
+  },
+  {
+    id: 'spirited-away',
+    title: 'El viaje de Chihiro',
+    year: '2001',
+    genre: 'Animación',
+    image: 'https://en.wikipedia.org/wiki/Special:FilePath/Spirited_Away_Japanese_poster.png',
+  },
+  {
+    id: 'the-pianist',
+    title: 'El pianista',
+    year: '2002',
+    genre: 'Drama',
+    image: 'https://en.wikipedia.org/wiki/Special:FilePath/The_Pianist_movie.jpg',
+  },
+  {
+    id: 'dune',
+    title: 'Duna',
+    year: '2021',
+    genre: 'Épica',
+    image: 'https://en.wikipedia.org/wiki/Special:FilePath/Dune_(2021_film)_poster.jpg',
+  },
+  {
+    id: 'joker',
+    title: 'Guasón',
+    year: '2019',
+    genre: 'Thriller',
+    image: 'https://en.wikipedia.org/wiki/Special:FilePath/Joker_(2019_film)_poster.jpg',
+  },
+  {
+    id: 'howl',
+    title: 'El increíble castillo vagabundo',
+    year: '2004',
+    genre: 'Fantasía',
+    image: "https://en.wikipedia.org/wiki/Special:FilePath/Howl's_Moving_Castle_(2004)_poster.jpg",
+  },
+  {
+    id: 'exorcist',
+    title: 'El exorcista',
+    year: '1973',
+    genre: 'Terror',
+    image: 'https://en.wikipedia.org/wiki/Special:FilePath/The_Exorcist_1973_UK_poster.jpg',
+  },
+  {
+    id: 'inception',
+    title: 'Origen',
+    year: '2010',
+    genre: 'Misterio',
+    image: 'https://en.wikipedia.org/wiki/Special:FilePath/Inception_(2010)_theatrical_poster.jpg',
+  },
+  {
+    id: 'parasite',
+    title: 'Parásitos',
+    year: '2019',
+    genre: 'Drama',
+    image: 'https://en.wikipedia.org/wiki/Special:FilePath/Parasite_(2019_film).png',
+  },
+  {
+    id: 'substance',
+    title: 'La sustancia',
+    year: '2024',
+    genre: 'Body horror',
+    image: 'https://en.wikipedia.org/wiki/Special:FilePath/The_Substance_film_poster.jpg',
+  },
+  {
+    id: 'forrest-gump',
+    title: 'Forrest Gump',
+    year: '1994',
+    genre: 'Drama',
+    image: 'https://en.wikipedia.org/wiki/Special:FilePath/Forrest_Gump_poster.jpg',
+  },
+  {
+    id: 'tetris',
+    title: 'Tetris',
+    year: '2023',
+    genre: 'Biográfico',
+    image: 'https://en.wikipedia.org/wiki/Special:FilePath/Tetris_(film)_poster.jpg',
+  },
+  {
+    id: 'good-will-hunting',
+    title: 'Mente indomable',
+    year: '1997',
+    genre: 'Drama',
+    image: 'https://en.wikipedia.org/wiki/Special:FilePath/Good_Will_Hunting_theatrical_poster.jpg',
+  },
+  {
+    id: 'dead-poets-society',
+    title: 'La sociedad de los poetas muertos',
+    year: '1989',
+    genre: 'Coming-of-age',
+    image: 'https://en.wikipedia.org/wiki/Special:FilePath/Dead_Poets_Society.jpg',
+  },
+  {
+    id: 'grave-of-fireflies',
+    title: 'La tumba de las luciérnagas',
+    year: '1988',
+    genre: 'Animación',
+    image: 'https://en.wikipedia.org/wiki/Special:FilePath/Grave_of_the_Fireflies_Japanese_poster.jpg',
+  },
+  {
+    id: 'project-hail-mary',
+    title: 'Proyecto Hail Mary',
+    year: '2026',
+    genre: 'Ciencia ficción',
+    image: 'https://en.wikipedia.org/wiki/Special:FilePath/Project_Hail_Mary_book_cover.jpg',
+  },
+];
+---
+
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width" />
+    <meta name="description" content="Una llave de películas para decidir qué ver esta noche." />
+    <title>Cine Sorteo · Elige tu película</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="anonymous" />
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  </head>
+  <body>
+    <div class="ambient ambient-one"></div>
+    <div class="ambient ambient-two"></div>
+
+    <section class="login-view" id="login-view">
+      <div class="login-aside">
+        <div class="brand-mark brand-mark-large"><span>CS</span><i></i></div>
+        <p class="eyebrow">Tu noche de películas</p>
+        <h1>Una decisión.<br /><em>Dieciséis historias.</em></h1>
+        <p class="login-aside-copy">Arma tu propia copa cinematográfica y deja que cada duelo te acerque a la película ganadora.</p>
+        <div class="login-signal"><span class="signal-dot"></span><span>Llave abierta · 16 participantes</span></div>
+      </div>
+      <div class="login-card-wrap">
+        <div class="login-card">
+          <div class="card-kicker"><span class="kicker-line"></span> CINE SORTEO <span class="kicker-line"></span></div>
+          <h2>Entra a la llave</h2>
+          <p class="login-intro">Ingresa tus datos para guardar tus elecciones y volver cuando quieras.</p>
+          <form id="login-form" class="login-form">
+            <label for="username">Usuario</label>
+            <div class="input-wrap"><span class="input-icon">@</span><input id="username" name="username" type="text" autocomplete="username" placeholder="tu-nombre" maxlength="24" required /></div>
+            <label for="password">Contraseña</label>
+            <div class="input-wrap"><span class="input-icon lock-icon">⌁</span><input id="password" name="password" type="password" autocomplete="current-password" placeholder="••••••••" minlength="1" required /><button class="password-toggle" id="password-toggle" type="button" aria-label="Mostrar contraseña">ver</button></div>
+            <p class="login-error" id="login-error" role="alert"></p>
+            <button class="primary-button login-button" type="submit"><span>Continuar</span><span class="button-arrow">↗</span></button>
+          </form>
+          <div class="login-footer"><span class="tiny-star">✦</span> Solo necesitas usuario y contraseña <span class="tiny-star">✦</span></div>
+        </div>
+        <p class="demo-note">Modo local de demostración · tus datos quedan guardados en este navegador.</p>
+      </div>
+    </section>
+
+    <main class="app-view" id="app-view" hidden>
+      <header class="topbar page-width">
+        <a class="brand" href="/" aria-label="Cine Sorteo, inicio">
+          <span class="brand-mark"><span>CS</span><i></i></span>
+          <span class="brand-name">CINE<span>SORTEO</span></span>
+        </a>
+        <div class="topbar-meta">
+          <div class="live-pill"><span></span> Sesión activa</div>
+          <div class="user-menu"><span class="avatar" id="user-initial">D</span><span id="user-name">Diego</span><button id="logout-button" type="button">Salir</button></div>
+        </div>
+      </header>
+
+      <section class="hero page-width">
+        <div class="hero-copy">
+          <p class="eyebrow"><span class="eyebrow-icon">✦</span> TU LLAVE PERSONAL</p>
+          <h1>Elige tu<br /><em>favorita.</em></h1>
+          <p class="hero-description">Enfrenta dos películas, vota por una y construye tu camino hasta la gran final.</p>
+          <div class="hero-actions">
+            <div class="progress-block">
+              <div class="progress-label"><span id="progress-label">0 de 15 duelos</span><span id="progress-percent">0%</span></div>
+              <div class="progress-track"><span id="progress-bar"></span></div>
+            </div>
+            <button class="text-button" id="reset-button" type="button"><span>↻</span> Reiniciar llave</button>
+          </div>
+        </div>
+        <div class="hero-ticket">
+          <div class="ticket-top"><span class="ticket-overline">CINE SORTEO / 001</span><span class="ticket-star">✦</span></div>
+          <div class="ticket-film-strip"><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span></div>
+          <p class="ticket-label">PRÓXIMA FUNCIÓN</p>
+          <p class="ticket-title">La película<br /><strong>que tú elijas.</strong></p>
+          <div class="ticket-bottom"><span>16 películas</span><span>1 ganadora</span></div>
+        </div>
+      </section>
+
+      <section class="bracket-section page-width">
+        <div class="section-heading">
+          <div><p class="section-overline">CAMPEONATO DE PELÍCULAS</p><h2>La llave</h2></div>
+          <div class="bracket-legend"><span class="legend-item"><i class="legend-dot current"></i> Vota para avanzar</span><span class="legend-item"><i class="legend-dot waiting"></i> Próximamente</span></div>
+        </div>
+
+        <div class="bracket-scroll">
+          <div class="bracket-stage" id="bracket-stage">
+            <div class="bracket-side bracket-left" id="left-bracket"></div>
+            <div class="bracket-center" id="center-bracket"></div>
+            <div class="bracket-side bracket-right" id="right-bracket"></div>
+          </div>
+        </div>
+        <p class="scroll-hint"><span>←</span> Desliza para explorar toda la llave <span>→</span></p>
+      </section>
+
+      <section class="winner-section page-width" id="winner-section" hidden>
+        <div class="winner-glow"></div>
+        <div class="winner-copy"><p class="eyebrow"><span class="eyebrow-icon">✦</span> TENEMOS GANADORA</p><h2>Tu próxima<br /><em>función.</em></h2><p id="winner-message">La decisión está tomada. Prepara los snacks.</p></div>
+        <div class="winner-poster" id="winner-poster"></div>
+        <div class="winner-details"><p class="winner-label">CAMPEONA DE LA LLAVE</p><h3 id="winner-title">—</h3><p id="winner-meta">—</p><button class="primary-button" id="winner-reset" type="button"><span>Jugar otra vez</span><span class="button-arrow">↗</span></button></div>
+      </section>
+
+      <footer class="page-width footer"><span>Hecho para las noches de indecisión.</span><span>✦ <span id="footer-user">tu usuario</span> · 2026</span></footer>
+    </main>
+
+    <script type="application/json" id="movie-data" set:html={JSON.stringify(movies)}></script>
+    <script>
+      const movieData = JSON.parse(document.querySelector('#movie-data')?.textContent || '[]');
+      const cookieName = 'cine-sorteo-user';
+      const storagePrefix = 'cine-sorteo-progress:';
+      const roundNames = ['Octavos', 'Cuartos', 'Semifinales', 'Final'];
+      const fallbackImages = [
+        'https://images.unsplash.com/photo-1489599849927-2ee91cede3ba?auto=format&fit=crop&w=720&q=80',
+        'https://images.unsplash.com/photo-1485846234645-a62644f84728?auto=format&fit=crop&w=720&q=80',
+        'https://images.unsplash.com/photo-1517604931442-7e0c8ed2963c?auto=format&fit=crop&w=720&q=80',
+      ];
+      const movieById = Object.fromEntries(movieData.map((movie) => [movie.id, movie]));
+      const state = { user: '', selections: {} };
+      let currentRounds = [];
+
+      const loginView = document.querySelector('#login-view');
+      const appView = document.querySelector('#app-view');
+      const loginForm = document.querySelector('#login-form');
+      const loginError = document.querySelector('#login-error');
+      const passwordInput = document.querySelector('#password');
+      const passwordToggle = document.querySelector('#password-toggle');
+
+      const getCookie = (name) => document.cookie.split('; ').find((row) => row.startsWith(`${name}=`))?.split('=')[1];
+      const saveCookie = (name, value, days = 30) => {
+        document.cookie = `${name}=${encodeURIComponent(value)}; max-age=${days * 24 * 60 * 60}; path=/; SameSite=Lax`;
+      };
+      const deleteCookie = (name) => { document.cookie = `${name}=; max-age=0; path=/; SameSite=Lax`; };
+      const storageKey = () => `${storagePrefix}${state.user.toLowerCase()}`;
+      const persistState = () => {
+        try { localStorage.setItem(storageKey(), JSON.stringify({ selections: state.selections })); } catch { /* local storage can be disabled */ }
+      };
+      const loadState = () => {
+        try {
+          const stored = JSON.parse(localStorage.getItem(storageKey()) || '{}');
+          state.selections = stored.selections && typeof stored.selections === 'object' ? stored.selections : {};
+        } catch { state.selections = {}; }
+      };
+      const escapeHtml = (value) => String(value).replace(/[&<>'"]/g, (character) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', "'": '&#39;', '"': '&quot;' })[character]);
+      const posterUrl = (movie) => movie?.image || fallbackImages[0];
+      const initials = (name) => name.trim().slice(0, 1).toUpperCase() || 'C';
+
+      function getRounds() {
+        const rounds = [movieData];
+        const cleanSelections = {};
+        for (let round = 0; round < 4; round += 1) {
+          const nextRound = [];
+          for (let match = 0; match < rounds[round].length / 2; match += 1) {
+            const first = rounds[round][match * 2] || null;
+            const second = rounds[round][match * 2 + 1] || null;
+            const key = `${round}-${match}`;
+            const picked = state.selections[key];
+            const winner = picked && ((first && first.id === picked) || (second && second.id === picked)) ? movieById[picked] : null;
+            if (winner) cleanSelections[key] = winner.id;
+            nextRound.push(winner);
+          }
+          rounds.push(nextRound);
+        }
+        state.selections = cleanSelections;
+        return rounds;
+      }
+
+      function movieRow(movie, round, match, selectedId, orientation) {
+        if (!movie) {
+          return `<div class="movie-row placeholder-row"><span class="placeholder-icon">✦</span><span>Esperando ganador</span></div>`;
+        }
+        const selected = selectedId === movie.id;
+        return `<button class="movie-row ${selected ? 'selected-row' : ''}" data-action="vote" data-round="${round}" data-match="${match}" data-movie="${movie.id}" type="button" aria-label="Votar por ${escapeHtml(movie.title)}">
+          <span class="seed-number">${String(movieData.findIndex((item) => item.id === movie.id) + 1).padStart(2, '0')}</span>
+          <img src="${posterUrl(movie)}" alt="" loading="lazy" data-fallback="${fallbackImages[(round + match) % fallbackImages.length]}" />
+          <span class="movie-row-copy"><strong>${escapeHtml(movie.title)}</strong><small>${movie.year} · ${escapeHtml(movie.genre)}</small></span>
+          <span class="vote-indicator">${selected ? '✓' : orientation === 'right' ? '←' : '→'}</span>
+        </button>`;
+      }
+
+      function matchCard(round, match, orientation) {
+        const first = currentRounds[round]?.[match] || null;
+        const second = currentRounds[round]?.[match + 1] || null;
+        const selectedId = state.selections[`${round}-${Math.floor(match / 2)}`];
+        const isActive = Boolean(first && second);
+        const displayMatch = Math.floor(match / 2) + 1;
+        return `<article class="match-card ${isActive ? 'active-match' : 'locked-match'} ${selectedId ? 'voted-match' : ''} ${orientation === 'right' ? 'match-right' : ''}">
+          <div class="match-header"><span>${roundNames[round]} · ${String(displayMatch).padStart(2, '0')}</span><span>${selectedId ? 'Elegida' : isActive ? 'Vota 1' : 'Pendiente'}</span></div>
+          <div class="match-rows">${movieRow(first, round, match, selectedId, orientation)}${movieRow(second, round, match + 1, selectedId, orientation)}</div>
+        </article>`;
+      }
+
+      function renderBracket() {
+        currentRounds = getRounds();
+        const left = document.querySelector('#left-bracket');
+        const right = document.querySelector('#right-bracket');
+        const center = document.querySelector('#center-bracket');
+        left.innerHTML = `<div class="bracket-column first-column"><div class="column-label">Octavos</div>${[0, 2, 4, 6].map((match) => matchCard(0, match, 'left')).join('')}</div><div class="bracket-column second-column"><div class="column-label">Cuartos</div>${[0, 2].map((match) => matchCard(1, match, 'left')).join('')}</div><div class="bracket-column third-column"><div class="column-label">Semis</div>${matchCard(2, 0, 'left')}</div>`;
+        right.innerHTML = `<div class="bracket-column third-column"><div class="column-label">Semis</div>${matchCard(2, 2, 'right')}</div><div class="bracket-column second-column"><div class="column-label">Cuartos</div>${[4, 6].map((match) => matchCard(1, match, 'right')).join('')}</div><div class="bracket-column first-column"><div class="column-label">Octavos</div>${[8, 10, 12, 14].map((match) => matchCard(0, match, 'right')).join('')}</div>`;
+        const finalistOne = currentRounds[3]?.[0] || null;
+        const finalistTwo = currentRounds[3]?.[1] || null;
+        const finalWinner = currentRounds[4]?.[0] || null;
+        const finalSelected = state.selections['3-0'];
+        center.innerHTML = `<div class="center-column-label">GRAN FINAL</div><div class="final-orbit"><span></span><span></span><div class="trophy-mark">✦</div></div><article class="final-card ${finalWinner ? 'final-won' : ''}"><div class="match-header"><span>Final · 01</span><span>${finalWinner ? 'Campeona' : finalistOne && finalistTwo ? 'Vota 1' : 'En camino'}</span></div><div class="final-rows">${movieRow(finalistOne, 3, 0, finalSelected, 'left')}${movieRow(finalistTwo, 3, 1, finalSelected, 'right')}</div></article>${finalWinner ? `<div class="champion-mini"><span>✦</span><div><small>CAMPEONA</small><strong>${escapeHtml(finalWinner.title)}</strong></div></div>` : '<div class="final-note">La noche se decide aquí.</div>'}`;
+        updateProgress(finalWinner);
+        updateWinner(finalWinner);
+        document.querySelectorAll('img[data-fallback]').forEach((image) => image.addEventListener('error', () => { image.src = image.dataset.fallback; image.removeAttribute('data-fallback'); }, { once: true }));
+      }
+
+      function updateProgress(finalWinner) {
+        const count = Object.keys(state.selections).length;
+        const percent = Math.round((count / 15) * 100);
+        document.querySelector('#progress-label').textContent = `${count} de 15 duelos`;
+        document.querySelector('#progress-percent').textContent = `${percent}%`;
+        document.querySelector('#progress-bar').style.width = `${percent}%`;
+        const activeRound = finalWinner ? 'Llave completa' : count < 8 ? 'Octavos de final' : count < 12 ? 'Cuartos de final' : count < 14 ? 'Semifinales' : 'Gran final';
+        document.querySelector('.section-overline').textContent = `CAMPEONATO DE PELÍCULAS · ${activeRound.toUpperCase()}`;
+      }
+
+      function updateWinner(winner) {
+        const winnerSection = document.querySelector('#winner-section');
+        if (!winner) { winnerSection.hidden = true; return; }
+        winnerSection.hidden = false;
+        document.querySelector('#winner-title').textContent = winner.title;
+        document.querySelector('#winner-meta').textContent = `${winner.year} · ${winner.genre} · tu elección`;
+        document.querySelector('#winner-message').textContent = `La llave terminó. Hoy toca ver ${winner.title}.`;
+        document.querySelector('#winner-poster').style.backgroundImage = `linear-gradient(145deg, rgba(5, 16, 27, .08), rgba(5, 16, 27, .62)), url("${posterUrl(winner)}")`;
+      }
+
+      function openApp(user) {
+        state.user = user.trim();
+        loadState();
+        document.querySelector('#user-name').textContent = state.user;
+        document.querySelector('#footer-user').textContent = state.user;
+        document.querySelector('#user-initial').textContent = initials(state.user);
+        loginView.hidden = true;
+        appView.hidden = false;
+        renderBracket();
+      }
+
+      document.addEventListener('click', (event) => {
+        const vote = event.target.closest('[data-action="vote"]');
+        if (!vote) return;
+        state.selections[`${vote.dataset.round}-${Math.floor(Number(vote.dataset.match) / 2)}`] = vote.dataset.movie;
+        persistState();
+        renderBracket();
+      });
+
+      loginForm.addEventListener('submit', (event) => {
+        event.preventDefault();
+        const username = document.querySelector('#username').value.trim();
+        const password = passwordInput.value.trim();
+        if (!username || !password) { loginError.textContent = 'Completa tu usuario y contraseña para continuar.'; return; }
+        loginError.textContent = '';
+        saveCookie(cookieName, username);
+        openApp(username);
+      });
+
+      passwordToggle.addEventListener('click', () => {
+        const showing = passwordInput.type === 'text';
+        passwordInput.type = showing ? 'password' : 'text';
+        passwordToggle.textContent = showing ? 'ver' : 'ocultar';
+      });
+
+      document.querySelector('#logout-button').addEventListener('click', () => {
+        deleteCookie(cookieName);
+        appView.hidden = true;
+        loginView.hidden = false;
+        loginForm.reset();
+      });
+
+      const resetTournament = () => {
+        if (!window.confirm('¿Quieres borrar tus votos y comenzar una llave nueva?')) return;
+        state.selections = {};
+        persistState();
+        renderBracket();
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      };
+      document.querySelector('#reset-button').addEventListener('click', resetTournament);
+      document.querySelector('#winner-reset').addEventListener('click', resetTournament);
+
+      const rememberedUser = getCookie(cookieName);
+      if (rememberedUser) openApp(decodeURIComponent(rememberedUser));
+    </script>
+  </body>
+</html>
+
+<style>
+  :root {
+    --ink: #07121d;
+    --ink-soft: #0d1d2a;
+    --ink-muted: #71808c;
+    --paper: #f5f1e8;
+    --paper-soft: #fbfaf6;
+    --line: rgba(245, 241, 232, .16);
+    --line-dark: rgba(7, 18, 29, .14);
+    --lime: #d8f26b;
+    --coral: #fc6d52;
+    --blue: #88c9e9;
+    --violet: #9c8cff;
+    --font-display: 'Space Grotesk', sans-serif;
+    --font-body: 'DM Sans', sans-serif;
+  }
+
+  * { box-sizing: border-box; }
+  html { min-width: 320px; background: var(--ink); scroll-behavior: smooth; }
+  body { margin: 0; color: var(--paper); background: var(--ink); font-family: var(--font-body); overflow-x: hidden; }
+  button, input { font: inherit; }
+  button { cursor: pointer; }
+  [hidden] { display: none !important; }
+  .ambient { position: fixed; border-radius: 50%; pointer-events: none; filter: blur(2px); opacity: .4; z-index: 0; }
+  .ambient-one { width: 42rem; height: 42rem; top: -25rem; right: -14rem; background: radial-gradient(circle, rgba(128, 81, 238, .32), transparent 68%); }
+  .ambient-two { width: 32rem; height: 32rem; left: -19rem; bottom: -14rem; background: radial-gradient(circle, rgba(23, 128, 180, .2), transparent 67%); }
+  .page-width { width: min(1380px, calc(100% - 80px)); margin: 0 auto; }
+
+  .login-view { min-height: 100svh; display: grid; grid-template-columns: minmax(0, 1.12fr) minmax(410px, .88fr); position: relative; z-index: 1; background: radial-gradient(circle at 22% 74%, rgba(14, 85, 111, .28), transparent 36%), var(--ink); }
+  .login-aside { padding: 76px clamp(40px, 9vw, 142px); display: flex; flex-direction: column; justify-content: center; }
+  .login-aside h1 { margin: 28px 0 24px; font: 600 clamp(3.8rem, 7vw, 7.5rem)/.92 var(--font-display); letter-spacing: -.075em; }
+  .login-aside h1 em, .hero-copy h1 em, .winner-copy h2 em { color: var(--lime); font-style: normal; }
+  .login-aside-copy { max-width: 470px; color: #94a5b1; font-size: 1.08rem; line-height: 1.65; margin: 0; }
+  .login-signal { display: flex; align-items: center; gap: 10px; color: #9eadb6; margin-top: 62px; font-size: .76rem; text-transform: uppercase; letter-spacing: .12em; }
+  .signal-dot { width: 7px; height: 7px; background: var(--coral); display: inline-block; border-radius: 50%; box-shadow: 0 0 0 5px rgba(252, 109, 82, .12); }
+  .login-card-wrap { background: var(--paper); color: var(--ink); display: flex; align-items: center; justify-content: center; padding: 60px 7vw; position: relative; }
+  .login-card-wrap::before { content: ''; position: absolute; inset: 0; opacity: .2; background-image: linear-gradient(45deg, transparent 49%, rgba(7, 18, 29, .08) 50%, transparent 51%); background-size: 18px 18px; }
+  .login-card { width: min(100%, 420px); position: relative; z-index: 1; }
+  .brand-mark-large { width: 56px; height: 56px; margin-bottom: 34px; }
+  .brand-mark-large span { font-size: .95rem; }
+  .card-kicker, .eyebrow, .section-overline, .winner-label, .column-label, .center-column-label { font-size: .67rem; font-weight: 700; letter-spacing: .2em; text-transform: uppercase; }
+  .card-kicker { display: flex; gap: 10px; align-items: center; color: #7b898f; }
+  .kicker-line { width: 22px; height: 1px; background: #7b898f; opacity: .7; }
+  .login-card h2 { font: 600 3rem/.95 var(--font-display); letter-spacing: -.06em; margin: 27px 0 14px; }
+  .login-intro { color: #69757b; line-height: 1.6; margin: 0 0 34px; max-width: 330px; }
+  .login-form { display: flex; flex-direction: column; gap: 10px; }
+  .login-form label { font-size: .75rem; font-weight: 700; margin-top: 8px; }
+  .input-wrap { display: flex; align-items: center; border-bottom: 1px solid #bbc1bf; position: relative; }
+  .input-wrap:focus-within { border-color: var(--ink); }
+  .input-icon { color: var(--coral); font-weight: 700; width: 25px; font-size: 1rem; }
+  .lock-icon { font-size: 1.4rem; transform: rotate(180deg); }
+  .input-wrap input { width: 100%; border: 0; outline: 0; background: transparent; padding: 14px 0; color: var(--ink); font-size: .95rem; }
+  .input-wrap input::placeholder { color: #adb4b3; }
+  .password-toggle { border: 0; background: transparent; color: #7f8b8e; font-size: .7rem; padding: 9px 0 9px 10px; text-transform: uppercase; letter-spacing: .1em; }
+  .login-error { min-height: 18px; margin: 4px 0 0; color: #c64b3b; font-size: .76rem; }
+  .primary-button { border: 0; background: var(--coral); color: white; display: inline-flex; align-items: center; justify-content: space-between; gap: 30px; min-width: 174px; padding: 16px 18px; font-weight: 700; font-size: .78rem; letter-spacing: .04em; transition: transform .2s ease, background .2s ease; }
+  .primary-button:hover { background: #e95b43; transform: translateY(-2px); }
+  .button-arrow { font-size: 1.1rem; line-height: 1; }
+  .login-button { width: 100%; margin-top: 4px; }
+  .login-footer { margin-top: 35px; color: #939c99; font-size: .72rem; display: flex; align-items: center; justify-content: center; gap: 9px; }
+  .tiny-star { color: var(--coral); }
+  .demo-note { position: absolute; z-index: 1; bottom: 26px; color: #7b8583; font-size: .68rem; text-align: center; margin: 0; }
+
+  .app-view { position: relative; z-index: 1; padding-bottom: 52px; background: radial-gradient(circle at 16% 5%, rgba(19, 77, 104, .18), transparent 31%), var(--ink); min-height: 100svh; }
+  .topbar { min-height: 96px; display: flex; align-items: center; justify-content: space-between; border-bottom: 1px solid var(--line); }
+  .brand { display: inline-flex; align-items: center; gap: 13px; color: var(--paper); text-decoration: none; }
+  .brand-mark { width: 39px; height: 39px; position: relative; display: inline-grid; place-items: center; border: 1px solid rgba(216, 242, 107, .72); transform: rotate(-8deg); }
+  .brand-mark span { font: 700 .72rem var(--font-display); transform: rotate(8deg); letter-spacing: -.08em; }
+  .brand-mark i { width: 5px; height: 5px; position: absolute; bottom: -3px; right: -3px; background: var(--coral); border-radius: 50%; }
+  .brand-name { font: 700 .78rem var(--font-display); letter-spacing: .16em; }
+  .brand-name span { color: var(--lime); }
+  .topbar-meta, .user-menu, .live-pill { display: flex; align-items: center; }
+  .topbar-meta { gap: 27px; }
+  .live-pill { gap: 7px; color: #aebbc1; font-size: .7rem; }
+  .live-pill span { width: 6px; height: 6px; border-radius: 50%; background: var(--lime); box-shadow: 0 0 0 4px rgba(216, 242, 107, .1); }
+  .user-menu { gap: 10px; color: #dae0dc; font-size: .77rem; }
+  .avatar { width: 28px; height: 28px; border-radius: 50%; display: grid; place-items: center; background: var(--blue); color: var(--ink); font-size: .68rem; font-weight: 700; }
+  .user-menu button { background: none; border: 0; color: #8c9ba3; padding: 4px 0 4px 10px; font-size: .7rem; }
+  .user-menu button:hover { color: var(--lime); }
+  .hero { display: flex; align-items: flex-end; justify-content: space-between; gap: 60px; padding-top: 90px; padding-bottom: 90px; }
+  .hero-copy { max-width: 690px; }
+  .eyebrow { display: flex; align-items: center; gap: 10px; color: var(--coral); margin: 0; }
+  .eyebrow-icon { font-size: .96rem; }
+  .hero-copy h1 { font: 600 clamp(4.8rem, 9.5vw, 10.4rem)/.81 var(--font-display); letter-spacing: -.095em; margin: 25px 0 34px; }
+  .hero-description { color: #a3b0b7; max-width: 405px; line-height: 1.65; margin: 0; font-size: 1rem; }
+  .hero-actions { display: flex; align-items: center; gap: 35px; margin-top: 48px; }
+  .progress-block { width: 255px; }
+  .progress-label { display: flex; justify-content: space-between; color: #9caab1; font-size: .68rem; margin-bottom: 9px; }
+  .progress-label span:last-child { color: var(--lime); font-weight: 700; }
+  .progress-track { height: 3px; background: rgba(245, 241, 232, .19); }
+  .progress-track span { display: block; height: 100%; width: 0; background: var(--lime); transition: width .3s ease; }
+  .text-button { display: inline-flex; gap: 9px; align-items: center; border: 0; background: none; color: #a6b5bb; padding: 0; font-size: .72rem; }
+  .text-button span { color: var(--coral); font-size: 1.3rem; }
+  .text-button:hover { color: var(--paper); }
+  .hero-ticket { width: 255px; min-width: 255px; border: 1px solid rgba(216, 242, 107, .35); padding: 18px 20px 17px; transform: rotate(3deg); background: linear-gradient(145deg, rgba(216, 242, 107, .1), rgba(7, 18, 29, .1)); }
+  .ticket-top, .ticket-bottom { display: flex; align-items: center; justify-content: space-between; }
+  .ticket-overline, .ticket-bottom { color: #9eafb4; font-size: .58rem; letter-spacing: .15em; text-transform: uppercase; }
+  .ticket-star { color: var(--lime); font-size: 1rem; }
+  .ticket-film-strip { display: flex; gap: 4px; margin: 18px -20px 22px; overflow: hidden; }
+  .ticket-film-strip span { width: 23px; height: 27px; display: block; flex: 0 0 23px; background: var(--lime); opacity: .75; transform: skew(-15deg); }
+  .ticket-film-strip span:nth-child(2n) { opacity: .18; }
+  .ticket-label { color: var(--coral); font-size: .58rem; letter-spacing: .18em; margin: 0 0 11px; }
+  .ticket-title { font: 500 1.5rem/1.03 var(--font-display); letter-spacing: -.06em; margin: 0 0 31px; }
+  .ticket-title strong { color: var(--lime); font-weight: 500; }
+  .ticket-bottom { border-top: 1px dashed rgba(245, 241, 232, .27); padding-top: 12px; }
+
+  .bracket-section { border-top: 1px solid var(--line); padding-top: 33px; }
+  .section-heading { display: flex; align-items: flex-end; justify-content: space-between; gap: 20px; margin-bottom: 27px; }
+  .section-overline { color: var(--coral); margin: 0 0 8px; }
+  .section-heading h2 { font: 500 2.8rem/.9 var(--font-display); letter-spacing: -.07em; margin: 0; }
+  .bracket-legend { display: flex; gap: 18px; align-items: center; color: #8d9ca3; font-size: .68rem; }
+  .legend-item { display: inline-flex; align-items: center; gap: 7px; }
+  .legend-dot { width: 7px; height: 7px; border-radius: 50%; display: inline-block; }
+  .legend-dot.current { background: var(--coral); }
+  .legend-dot.waiting { background: #435361; }
+  .scroll-hint { display: none; color: #71838d; font-size: .62rem; letter-spacing: .08em; text-align: center; margin: 4px 0 0; }
+  .scroll-hint span { color: var(--lime); padding: 0 4px; }
+  .bracket-scroll { overflow-x: auto; padding: 0 0 18px; scrollbar-color: #344855 transparent; scrollbar-width: thin; }
+  .bracket-stage { min-width: 1180px; min-height: 690px; display: grid; grid-template-columns: minmax(0, 1fr) 210px minmax(0, 1fr); align-items: stretch; gap: 18px; padding: 26px 22px 20px; border: 1px solid rgba(245, 241, 232, .11); background: linear-gradient(135deg, rgba(24, 49, 65, .45), rgba(7, 18, 29, .26)); position: relative; }
+  .bracket-stage::before { content: ''; position: absolute; inset: 0; background: radial-gradient(circle at 50% 50%, rgba(252, 109, 82, .08), transparent 25%); pointer-events: none; }
+  .bracket-side { display: grid; grid-template-columns: 1.37fr 1fr .86fr; gap: 18px; position: relative; z-index: 1; }
+  .bracket-right { grid-template-columns: .86fr 1fr 1.37fr; }
+  .bracket-column { display: flex; flex-direction: column; position: relative; }
+  .column-label, .center-column-label { color: #82949c; font-size: .58rem; margin-bottom: 13px; }
+  .bracket-left .second-column, .bracket-right .second-column { justify-content: space-around; }
+  .bracket-left .third-column, .bracket-right .third-column { justify-content: center; }
+  .first-column .match-card { margin-bottom: 12px; }
+  .bracket-left .first-column .match-card:nth-of-type(2), .bracket-right .first-column .match-card:nth-of-type(2) { margin-top: 21px; }
+  .bracket-left .first-column .match-card:nth-of-type(3), .bracket-right .first-column .match-card:nth-of-type(3) { margin-top: 21px; }
+  .bracket-left .first-column .match-card:nth-of-type(4), .bracket-right .first-column .match-card:nth-of-type(4) { margin-top: 21px; }
+  .bracket-left .second-column::before, .bracket-right .second-column::before, .bracket-left .third-column::before, .bracket-right .third-column::before { content: ''; position: absolute; top: 50%; width: 18px; height: 1px; background: rgba(216, 242, 107, .38); }
+  .bracket-left .second-column::before, .bracket-left .third-column::before { left: -18px; }
+  .bracket-right .second-column::before, .bracket-right .third-column::before { right: -18px; }
+  .match-card { background: rgba(9, 25, 37, .93); border: 1px solid rgba(245, 241, 232, .13); position: relative; min-width: 0; transition: border-color .2s ease, transform .2s ease, box-shadow .2s ease; }
+  .active-match { border-color: rgba(216, 242, 107, .28); }
+  .active-match:hover { border-color: rgba(216, 242, 107, .75); box-shadow: 0 9px 22px rgba(0, 0, 0, .18); transform: translateY(-2px); }
+  .locked-match { opacity: .63; }
+  .voted-match { border-color: rgba(252, 109, 82, .72); }
+  .match-header { display: flex; align-items: center; justify-content: space-between; gap: 8px; border-bottom: 1px solid rgba(245, 241, 232, .1); padding: 7px 9px; color: #8396a0; font-size: .52rem; letter-spacing: .1em; text-transform: uppercase; }
+  .voted-match .match-header span:last-child { color: var(--coral); }
+  .match-rows, .final-rows { display: flex; flex-direction: column; }
+  .movie-row { width: 100%; min-width: 0; display: grid; grid-template-columns: 17px 26px minmax(0, 1fr) 13px; align-items: center; gap: 7px; color: var(--paper); text-align: left; background: none; border: 0; padding: 8px 9px; position: relative; }
+  button.movie-row:hover { background: rgba(216, 242, 107, .08); }
+  .movie-row + .movie-row { border-top: 1px solid rgba(245, 241, 232, .08); }
+  .movie-row img { width: 26px; height: 36px; object-fit: cover; background: #203644; }
+  .seed-number { color: #6d808b; font-size: .53rem; font-weight: 700; }
+  .movie-row-copy { display: flex; flex-direction: column; min-width: 0; gap: 3px; }
+  .movie-row-copy strong { font-size: .63rem; line-height: 1.1; font-weight: 600; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .movie-row-copy small { color: #71838d; font-size: .5rem; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .vote-indicator { color: #657985; font-size: .84rem; text-align: right; }
+  .selected-row { background: rgba(252, 109, 82, .14); }
+  .selected-row .vote-indicator { color: var(--coral); font-weight: 700; }
+  .selected-row .movie-row-copy strong { color: var(--lime); }
+  .placeholder-row { color: #5c707c; min-height: 52px; grid-template-columns: 17px 1fr; font-size: .58rem; font-style: italic; }
+  .placeholder-icon { color: #526873; }
+  .match-right .movie-row { text-align: right; grid-template-columns: 13px minmax(0, 1fr) 26px 17px; }
+  .match-right .movie-row img { grid-column: 3; grid-row: 1; }
+  .match-right .movie-row-copy { grid-column: 2; grid-row: 1; }
+  .match-right .seed-number { grid-column: 4; grid-row: 1; }
+  .match-right .vote-indicator { grid-column: 1; grid-row: 1; text-align: left; }
+  .match-right .placeholder-row { text-align: left; display: flex; flex-direction: row-reverse; justify-content: flex-start; }
+  .match-right .placeholder-icon { margin-left: 7px; }
+  .bracket-center { position: relative; z-index: 1; display: flex; flex-direction: column; align-items: center; padding-top: 42px; }
+  .center-column-label { color: var(--lime); margin-bottom: 18px; }
+  .final-orbit { width: 82px; height: 82px; border-radius: 50%; border: 1px solid rgba(216, 242, 107, .36); display: grid; place-items: center; position: relative; margin-bottom: 18px; }
+  .final-orbit::before, .final-orbit::after { content: ''; position: absolute; border-radius: 50%; border: 1px solid rgba(252, 109, 82, .23); }
+  .final-orbit::before { inset: 9px; }
+  .final-orbit::after { inset: -8px; border-style: dashed; opacity: .7; animation: spin 16s linear infinite; }
+  .final-orbit span { position: absolute; width: 5px; height: 5px; border-radius: 50%; background: var(--coral); top: 8px; left: 16px; }
+  .final-orbit span + span { background: var(--lime); top: auto; left: auto; right: 4px; bottom: 17px; }
+  .trophy-mark { color: var(--lime); font-size: 1.65rem; }
+  .final-card { width: 100%; background: rgba(9, 25, 37, .96); border: 1px solid rgba(216, 242, 107, .55); box-shadow: 0 0 35px rgba(216, 242, 107, .06); }
+  .final-card .movie-row { padding: 12px 11px; grid-template-columns: 19px 42px minmax(0, 1fr) 18px; }
+  .final-card .movie-row img { width: 42px; height: 56px; }
+  .final-card .movie-row-copy strong { font-size: .73rem; white-space: normal; }
+  .final-card .movie-row-copy small { font-size: .57rem; }
+  .final-card .match-right .movie-row { grid-template-columns: 18px minmax(0, 1fr) 42px 19px; }
+  .final-card .placeholder-row { min-height: 80px; }
+  .final-note { color: #6e838e; font-size: .67rem; font-style: italic; margin-top: 23px; }
+  .champion-mini { display: flex; align-items: center; gap: 10px; border: 1px solid rgba(252, 109, 82, .45); margin-top: 24px; padding: 10px 12px; width: 100%; background: rgba(252, 109, 82, .08); }
+  .champion-mini > span { color: var(--coral); font-size: 1.15rem; }
+  .champion-mini div { display: flex; flex-direction: column; gap: 3px; min-width: 0; }
+  .champion-mini small { color: var(--coral); letter-spacing: .14em; font-size: .5rem; }
+  .champion-mini strong { color: var(--paper); font-size: .67rem; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .winner-section { position: relative; overflow: hidden; display: grid; grid-template-columns: minmax(200px, .8fr) 140px minmax(220px, 1.1fr); align-items: center; gap: 30px; padding: 48px 58px; margin-top: 52px; border: 1px solid rgba(252, 109, 82, .42); background: linear-gradient(120deg, rgba(252, 109, 82, .12), rgba(7, 18, 29, .45)); }
+  .winner-glow { position: absolute; width: 420px; height: 420px; background: radial-gradient(circle, rgba(252, 109, 82, .2), transparent 67%); right: -120px; top: -180px; }
+  .winner-copy, .winner-poster, .winner-details { position: relative; z-index: 1; }
+  .winner-copy h2 { font: 500 3.4rem/.86 var(--font-display); letter-spacing: -.08em; margin: 19px 0; }
+  .winner-copy p:last-child { color: #a6b6bb; line-height: 1.5; font-size: .84rem; max-width: 220px; }
+  .winner-poster { width: 140px; height: 180px; background-position: center; background-size: cover; box-shadow: 10px 10px 0 rgba(216, 242, 107, .65); transform: rotate(-4deg); }
+  .winner-details { padding-left: 26px; border-left: 1px solid rgba(245, 241, 232, .18); }
+  .winner-label { color: var(--coral); margin: 0 0 11px; }
+  .winner-details h3 { font: 500 2.1rem/1 var(--font-display); letter-spacing: -.06em; margin: 0 0 11px; }
+  .winner-details > p { color: #94aab2; font-size: .78rem; margin: 0 0 23px; }
+  .footer { border-top: 1px solid var(--line); margin-top: 57px; padding-top: 23px; display: flex; justify-content: space-between; color: #697e89; text-transform: uppercase; letter-spacing: .14em; font-size: .56rem; }
+
+  @keyframes spin { to { transform: rotate(360deg); } }
+
+  @media (max-width: 900px) {
+    .page-width { width: min(100% - 36px, 680px); }
+    .login-view { grid-template-columns: 1fr; }
+    .login-aside { min-height: 48svh; padding: 46px 32px 30px; justify-content: flex-end; }
+    .login-aside h1 { font-size: clamp(3.2rem, 14vw, 5.5rem); margin: 21px 0; }
+    .login-aside-copy { font-size: .9rem; }
+    .login-signal { margin-top: 30px; }
+    .login-card-wrap { min-height: 52svh; padding: 47px 32px 85px; align-items: flex-start; }
+    .demo-note { bottom: 27px; left: 30px; right: 30px; }
+    .topbar { min-height: 78px; }
+    .topbar-meta { gap: 13px; }
+    .live-pill { display: none; }
+    .hero { padding-top: 63px; padding-bottom: 64px; align-items: flex-start; flex-direction: column; gap: 49px; }
+    .hero-copy h1 { font-size: clamp(4.5rem, 16vw, 7rem); }
+    .hero-ticket { align-self: flex-end; }
+    .bracket-stage { min-width: 1040px; grid-template-columns: minmax(0, 1fr) 190px minmax(0, 1fr); }
+    .winner-section { grid-template-columns: 1fr 110px; padding: 37px 28px; }
+    .winner-poster { width: 110px; height: 145px; grid-column: 2; grid-row: 1; }
+    .winner-details { grid-column: 1 / -1; border-left: 0; border-top: 1px solid rgba(245, 241, 232, .18); padding: 25px 0 0; }
+  }
+
+  @media (max-width: 560px) {
+    .page-width { width: calc(100% - 28px); }
+    .login-aside { padding-left: 23px; padding-right: 23px; }
+    .login-card-wrap { padding-left: 23px; padding-right: 23px; }
+    .login-card h2 { font-size: 2.55rem; }
+    .brand-name { font-size: .67rem; }
+    .user-menu > span:not(.avatar) { display: none; }
+    .hero { padding-top: 51px; padding-bottom: 54px; gap: 38px; }
+    .hero-copy h1 { font-size: clamp(4rem, 19vw, 6rem); margin-top: 22px; }
+    .hero-description { font-size: .9rem; }
+    .hero-actions { align-items: flex-start; flex-direction: column; gap: 22px; margin-top: 35px; }
+    .progress-block { width: min(100%, 280px); }
+    .hero-ticket { width: 220px; min-width: 220px; }
+    .section-heading { align-items: flex-start; flex-direction: column; }
+    .section-heading h2 { font-size: 2.4rem; }
+    .bracket-legend { font-size: .6rem; }
+    .scroll-hint { display: block; }
+    .bracket-stage { min-width: 960px; min-height: 650px; padding-left: 13px; padding-right: 13px; gap: 12px; grid-template-columns: minmax(0, 1fr) 170px minmax(0, 1fr); }
+    .bracket-side { gap: 10px; }
+    .winner-section { margin-top: 34px; padding: 31px 21px; }
+    .winner-copy h2 { font-size: 2.7rem; }
+    .footer { flex-direction: column; gap: 10px; line-height: 1.4; }
+  }
+</style>
